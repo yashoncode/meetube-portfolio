@@ -95,12 +95,18 @@
     return () => { if (validPair(phone, tv)) displayStars({ phone, tv, checkedAt: Date.now() }); };
   }
 
-  // The README badge counts the phone APKs only, hence the plus.
+  // Phone from the README badge (APKs only), TV from shields.io (its releases hold nothing but APKs).
+  // Both are rounded, hence the plus.
   async function backupDownloads() {
-    const count = />([\d.]+[KM]?)</i.exec(await text('https://raw.githubusercontent.com/yashoncode/meetube/badges/downloads.svg'))?.[1];
+    const [badge, tv] = await Promise.all([
+      text('https://raw.githubusercontent.com/yashoncode/meetube/badges/downloads.svg'),
+      text('https://img.shields.io/github/downloads/yashoncode/meetube-tv/total.json')
+    ]);
+    const thousands = count => parseFloat(count) * (/m$/i.test(count) ? 1000 : /k$/i.test(count) ? 1 : .001);
+    const total = Math.floor(thousands(/>([\d.]+[KM]?)</i.exec(badge)?.[1]) + thousands(JSON.parse(tv).value));
     return () => {
-      if (!count) return;
-      downloads.textContent = count + '+';
+      if (!(total > 0)) return;
+      downloads.textContent = (total < 1000 ? total + 'K' : Math.floor(total / 10) / 100 + 'M') + '+';
       downloads.parentElement.classList.remove('pending');
     };
   }
