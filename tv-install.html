@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Install MeeTube TV on Android TV, Google TV or a Fire OS device with a USB pen drive or your Android phone.">
+  <meta name="description" content="Install MeeTube TV on Android TV, Google TV or Fire TV with the Downloader code 1355347, a USB pen drive or your Android phone.">
   <title>Install MeeTube TV</title>
   <link rel="icon" type="image/png" href="meetube-heart.png">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
-  <script src="downloads.js" defer></script>
+  <script src="releases.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,8 +39,9 @@
     <header class="tv-guide-intro">
       <div>
         <h1>Install MeeTube TV</h1>
-        <p class="intro">For Android TV, Google TV and Fire TV devices running Fire OS. A USB pen drive is an easy way to get started if your TV has a USB port.</p>
+        <p class="intro">For Android TV, Google TV and Fire TV devices running Fire OS. The Downloader app is the easiest way, and takes one code.</p>
         <nav class="guide-jumps" aria-label="TV installation topics">
+          <a href="#downloader">Downloader code</a>
           <a href="#usb">USB pen drive</a>
           <a href="#phone">MeeTube mobile app</a>
           <a href="#settings">TV settings</a>
@@ -48,19 +49,32 @@
       </div>
       <div class="tv-stage">
         <div class="tv-set">
-          <img src="tv_home.jpg" width="1280" height="720" alt="MeeTube TV Home with its sidebar and video recommendations.">
+          <img src="screenshots/tv-home.webp" width="1280" height="720" alt="MeeTube TV Home with its sidebar and video recommendations.">
         </div>
       </div>
     </header>
 
+    <section class="guide-section" id="downloader" aria-labelledby="downloader-heading">
+      <div>
+        <h2 id="downloader-heading">Use the Downloader app</h2>
+        <p>Nothing to plug in. The code always gets the newest MeeTube TV.</p>
+      </div>
+      <ol class="guide-steps">
+        <li><strong>Install Downloader.</strong> It is a free app by AFTVnews, in your TV’s app store.</li>
+        <li><strong>Enter the code 1355347 and press Go.</strong> Only want music? The code <b>2411970</b> gets MeeTune TV.</li>
+        <li><strong>Select Install.</strong> The first time, Android asks you to allow installs from Downloader. Turn it on, go back and select <b>Install</b> again.</li>
+        <li><strong>Open MeeTube TV.</strong> Sign in with a code to see your subscriptions, or skip that.</li>
+      </ol>
+    </section>
+
     <section class="guide-section" id="usb" aria-labelledby="usb-heading" data-platform="tv">
       <div>
         <h2 id="usb-heading">Use a USB pen drive</h2>
-        <p>Have a computer, a pen drive and a TV that can read USB storage? Grab the universal TV installer here.</p>
-        <a class="button" data-apk="universal" href="https://github.com/yashoncode/meetube-tv/releases/download/tv-v1.1.2/MeeTubeTV_1.1.2_universal.apk">Download TV APK</a>
+        <p>Have a computer, a pen drive and a TV that can read USB storage? Download the TV app here.</p>
+        <a class="button" data-apk="main" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTubeTV.apk">Download TV APK</a>
       </div>
       <ol class="guide-steps">
-        <li><strong>Copy the TV APK to your pen drive.</strong> On your computer, download the file above and copy it to the drive. Its name starts with <samp>MeeTubeTV_</samp> and ends in <samp>_universal.apk</samp>. Eject the drive.</li>
+        <li><strong>Copy the TV APK to your pen drive.</strong> On your computer, download the file above and copy it to the drive. Its name starts with <samp>MeeTubeTV_</samp> and ends in <samp>_standard.apk</samp>. Eject the drive.</li>
         <li><strong>Open it on the TV.</strong> Plug the drive into the TV. Open a file manager, choose the USB drive and select the APK. If you need a file manager, install one from your TV’s app store.</li>
         <li><strong>Allow the file manager to install the app.</strong> If the TV asks for permission, choose <b>Settings</b> and allow installs from that file manager. Return to the file and select it again. See <a href="#settings">TV settings</a> for menu names.</li>
         <li><strong>Select Install, then Open.</strong> The next time you want to watch, choose MeeTube TV from your TV’s apps.</li>

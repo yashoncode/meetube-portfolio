@@ -2,28 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Watch ad-free with MeeTube on Android phones and tablets, or download MeeTube TV for Android TV, Google TV and Fire TV.">
+  <meta name="description" content="YouTube and music in one Android app, with no ads. Free for phones, tablets, Android TV, Google TV and Fire TV.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MeeTube. Just press play.">
+  <meta property="og:description" content="YouTube and music in one Android app. No ads. For phones, tablets and TV.">
+  <meta property="og:url" content="https://meetubeapps.vercel.app/">
+  <meta property="og:image" content="https://meetubeapps.vercel.app/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="613">
+  <meta name="twitter:card" content="summary_large_image">
   <title>MeeTube for Android</title>
   <link rel="icon" type="image/png" href="meetube-heart.png">
+  <link rel="preload" href="fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <script src="releases.js" defer></script>
   <script src="github-stars.js" defer></script>
-  <script src="downloads.js" defer></script>
   <script src="screenshots.js" defer></script>
+  <script src="page.js" defer></script>
 </head>
 <body id="top" class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="i-download" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
-    </symbol>
-    <symbol id="i-video" viewBox="0 0 24 24">
-      <rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z" fill="currentColor"/>
-    </symbol>
-    <symbol id="i-note" viewBox="0 0 24 24">
-      <path d="M9 16.5V6l11-2v10.5M9 9l11-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="6.5" cy="17.5" rx="3.5" ry="2.8" transform="rotate(-20 6.5 17.5)"/><ellipse cx="17.5" cy="15.5" rx="3.5" ry="2.8" transform="rotate(-20 17.5 15.5)"/></g>
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></g>
     </symbol>
   </svg>
 
@@ -50,170 +54,255 @@
   </header>
 
   <main class="wrap" id="main">
-    <section class="app-listing" aria-labelledby="headline" data-platform="phone">
-      <div class="app-identity">
-        <img class="app-icon" src="meetube-icon.png" width="112" height="112" alt="">
-        <div>
-          <h1 id="headline">MeeTube</h1>
-          <a class="developer-link" href="https://github.com/yashoncode">Yashwanth</a>
-          <p class="app-description">Ad-free video and music for Android.</p>
+    <section class="poster hero" data-chapter="MeeTube" data-platform="phone" aria-labelledby="headline">
+      <div class="poster-copy">
+        <h1 id="headline">Just press play.</h1>
+        <p>YouTube and music in one Android app. No&nbsp;ads.</p>
+        <div class="poster-actions">
+          <a class="button on-poster" data-apk="main" href="https://github.com/yashoncode/meetube/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
+          <a class="button on-poster dark" href="#tv">Get it for TV</a>
         </div>
       </div>
-      <div class="listing-actions">
-        <a class="button" data-apk="universal" href="https://github.com/yashoncode/meetube/releases/download/v3.5.8/MeeTube_3.5.8_universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download phone APK</a>
-        <a class="button secondary" href="#tv">MeeTube for TV</a>
+      <div class="hero-phones">
+        <img class="phone" src="screenshots/home.webp" width="632" height="1390" alt="MeeTube Home with video recommendations and a glass tab bar.">
+        <img class="phone" src="screenshots/meetune-player.webp" width="632" height="1400" alt="The MeeTune music player in the colours of the song's cover.">
       </div>
-      <dl class="app-facts">
-        <div><dt>Version</dt><dd data-version>v3.5.8</dd></div>
-        <div><dt>Download size</dt><dd data-size="universal">47.7 MB</dd></div>
-        <div><dt>Requires</dt><dd>Android 7.0+</dd></div>
-        <div><dt>Source code</dt><dd><a href="https://github.com/yashoncode/meetube">GitHub</a></dd></div>
-        <div class="fact-stars" hidden><dt>GitHub stars</dt><dd><a class="stars-link" href="#project-stars" hidden><span data-stars="total" hidden></span><span class="visually-hidden"> across MeeTube and MeeTube TV. View breakdown.</span></a></dd></div>
-        <div hidden><dt>Mobile + TV APK downloads</dt><dd data-apk-downloads></dd></div>
-      </dl>
     </section>
 
-    <section class="screenshots" aria-labelledby="screenshots-heading">
-      <h2 id="screenshots-heading">Screenshots</h2>
+    <dl class="app-facts">
+      <div data-platform="phone"><dt>Latest version</dt><dd><a href="#new"><span data-version>See what's new</span></a></dd></div>
+      <div data-platform="phone"><dt>Updated</dt><dd data-ago>On GitHub</dd></div>
+      <div><dt>Requires</dt><dd>Android 7.0+</dd></div>
+      <div class="pending"><dt>APK downloads</dt><dd data-apk-downloads>0</dd></div>
+      <div class="pending fact-stars"><dt>GitHub stars</dt><dd><a class="stars-link" href="#project-stars"><span data-stars="total">0</span><span class="visually-hidden"> across MeeTube and MeeTube TV. View breakdown.</span></a></dd></div>
+    </dl>
+
+    <section class="poster watch" id="watch" data-chapter="Watch" aria-labelledby="watch-heading">
+      <div class="poster-copy">
+        <h2 id="watch-heading">No ads. Just the video.</h2>
+        <p>Sponsors skipped. Dislikes back. Plays with the screen off.</p>
+      </div>
+      <img class="phone rise" src="screenshots/watch.webp" width="632" height="1390" loading="lazy" alt="A video playing above the channel, top comments and what is up next.">
+    </section>
+
+    <section class="poster listen is-music" id="listen" data-chapter="Listen" aria-labelledby="listen-heading">
+      <div class="poster-copy">
+        <h2 id="listen-heading">Tap the logo. Now it’s music.</h2>
+        <p>MeeTune lives inside. Synced lyrics, karaoke, mixes, your library.</p>
+        <button class="button on-poster" type="button" data-music aria-pressed="true" hidden>Back to videos</button>
+      </div>
+      <div class="listen-phones">
+        <img class="phone player-phone" src="screenshots/meetune-player.webp" width="632" height="1400" loading="lazy" alt="The MeeTune player showing a song.">
+        <div class="phone logo-phone">
+          <img src="screenshots/home.webp" width="632" height="1390" loading="lazy" alt="">
+          <img class="music-side" src="screenshots/meetune-home.webp" width="632" height="1400" loading="lazy" alt="MeeTune Home with Listen again and Song mixes.">
+          <button class="logo-tap" type="button" data-music aria-pressed="true" aria-label="Switch between videos and music" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="poster-pair" data-chapter="Swipe">
+      <section class="poster swipe" id="swipe" aria-labelledby="swipe-heading">
+        <div class="poster-copy">
+          <h2 id="swipe-heading">Shorts, all glass.</h2>
+          <p>Every button moves, or hides. The glow follows the video.</p>
+        </div>
+        <img class="phone rise" src="screenshots/shorts.webp" width="632" height="1400" loading="lazy" alt="A Short playing full screen with glass like, comment and share buttons.">
+      </section>
+      <section class="poster keep" id="keep" aria-labelledby="keep-heading">
+        <div class="poster-copy">
+          <h2 id="keep-heading">No signal? Still playing.</h2>
+          <p>Save up to 4K. New uploads can download themselves.</p>
+        </div>
+        <img class="phone rise" src="screenshots/downloads.webp" width="632" height="1400" loading="lazy" alt="A saved video in Downloads, ready to play offline.">
+      </section>
+    </div>
+
+    <section class="screenshots" data-chapter="Look around" aria-labelledby="screenshots-heading">
+      <h2 id="screenshots-heading">Look around</h2>
       <ul class="screenshot-strip">
-        <li>
-          <a href="home.jpg" class="screenshot" aria-label="View video feed screenshot">
-            <img src="home.jpg" width="632" height="1390" alt="The MeeTube Home screen with video recommendations and bottom navigation.">
-            <span>Video feed</span>
-          </a>
-        </li>
-        <li>
-          <a href="screenshots/player.jpg" class="screenshot" aria-label="View watch page screenshot">
-            <img src="screenshots/player.jpg" width="632" height="1390" alt="A video playing above the channel, comments and suggested videos.">
-            <span>Watch page</span>
-          </a>
-        </li>
-        <li>
-          <a href="meetune_now_playing.jpg" class="screenshot" aria-label="View meetune player screenshot">
-            <img src="meetune_now_playing.jpg" width="632" height="1390" alt="The MeeTune music player showing album art, synced lyrics and playback controls.">
-            <span>MeeTune player</span>
-          </a>
-        </li>
-        <li>
-          <a href="screenshots/equalizer.jpg" class="screenshot" aria-label="View playback settings screenshot">
-            <img src="screenshots/equalizer.jpg" width="632" height="1390" alt="Playback settings with the equalizer, subtitles and picture-in-picture controls.">
-            <span>Playback settings</span>
-          </a>
-        </li>
-        <li>
-          <a href="screenshots/downloads.jpg" class="screenshot" aria-label="View offline downloads screenshot">
-            <img src="screenshots/downloads.jpg" width="632" height="1400" alt="A video saved in the Downloads library with its resolution and file size.">
-            <span>Offline downloads</span>
-          </a>
-        </li>
+        <li><a href="screenshots/home.webp" class="screenshot" aria-label="View home screenshot"><img src="screenshots/home.webp" width="632" height="1390" loading="lazy" alt="MeeTube Home with videos that play as you scroll and a glass tab bar."><span>Home</span></a></li>
+        <li><a href="screenshots/search.webp" class="screenshot" aria-label="View search screenshot"><img src="screenshots/search.webp" width="632" height="1390" loading="lazy" alt="Search results with chips for Videos, Shorts, Live and Recently uploaded."><span>Search</span></a></li>
+        <li><a href="screenshots/channel.webp" class="screenshot" aria-label="View channels screenshot"><img src="screenshots/channel.webp" width="632" height="1390" loading="lazy" alt="A channel page with its banner, Subscribe button and tabs."><span>Channels</span></a></li>
+        <li><a href="screenshots/posts.webp" class="screenshot" aria-label="View community posts screenshot"><img src="screenshots/posts.webp" width="632" height="1390" loading="lazy" alt="Community posts with a poll, likes and comments."><span>Community posts</span></a></li>
+        <li><a href="screenshots/lyrics.webp" class="screenshot" aria-label="View synced lyrics screenshot"><img src="screenshots/lyrics.webp" width="632" height="1390" loading="lazy" alt="A music video with synced lyrics, the current line lit up."><span>Synced lyrics</span></a></li>
+        <li><a href="screenshots/equalizer.webp" class="screenshot" aria-label="View player menu screenshot"><img src="screenshots/equalizer.webp" width="632" height="1390" loading="lazy" alt="The player menu with quality, speed, equalizer, sleep timer and picture in picture."><span>Player menu</span></a></li>
+        <li><a href="screenshots/downloads.webp" class="screenshot" aria-label="View downloads screenshot"><img src="screenshots/downloads.webp" width="632" height="1400" loading="lazy" alt="A saved video in Downloads with its resolution and file size."><span>Downloads</span></a></li>
       </ul>
       <dialog class="screenshot-viewer" aria-labelledby="screenshot-title">
         <div class="viewer-head"><h3 id="screenshot-title">Screenshot</h3><form method="dialog"><button class="viewer-close" aria-label="Close screenshot" autofocus>Close</button></form></div>
-        <img class="viewer-image" src="home.jpg" alt="MeeTube video feed">
+        <img class="viewer-image" src="screenshots/home.webp" alt="MeeTube video feed">
         <div class="viewer-controls"><button type="button" data-previous>Previous</button><span class="viewer-position" role="status"></span><button type="button" data-next>Next</button></div>
       </dialog>
     </section>
 
-    <section class="features" id="features" aria-labelledby="features-heading">
-      <h2 id="features-heading">About this app</h2>
-      <div class="feature-list">
-        <article><svg class="feature-icon" aria-hidden="true"><use href="#i-video"/></svg><div><h3>Ad-free playback</h3><p>Watch without ads. Skip sponsor segments with SponsorBlock and keep watching in picture-in-picture.</p></div></article>
-        <article><svg class="feature-icon" aria-hidden="true"><use href="#i-note"/></svg><div><h3>Music with MeeTune</h3><p>Follow synced lyrics or play music with your screen locked. Try singing along with AI Karaoke (beta). It removes vocals right on your phone.</p></div></article>
-        <article><svg class="feature-icon" aria-hidden="true"><use href="#i-download"/></svg><div><h3>Offline downloads</h3><p>Save videos in up to 4K to your chosen folder. Smart downloads remember your quality setting.</p></div></article>
+    <section class="poster tv" id="tv" data-chapter="Big screen" data-platform="tv" aria-labelledby="tv-heading">
+      <div class="poster-copy">
+        <h2 id="tv-heading">Now on the big screen.</h2>
+        <p>MeeTube TV, for Android TV, Google TV and Fire TV. Same glass, made for the couch.</p>
       </div>
-    </section>
-
-    <section class="tv-section" id="tv" data-platform="tv" aria-labelledby="tv-heading">
-      <div class="tv-copy">
-        <h2 id="tv-heading">MeeTube TV</h2>
-        <p class="intro">Watch ad-free on Android TV, Google TV and Fire TV devices running Fire OS. Browse with your remote and press OK to play. Sign in with a code to see your subscriptions, or watch without an account.</p>
-        <div class="tv-install-actions">
-          <a class="button" data-apk="universal" href="https://github.com/yashoncode/meetube-tv/releases/download/tv-v1.1.2/MeeTubeTV_1.1.2_universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download TV APK</a>
-          <a class="text-link" href="tv-install.html">TV installation guide</a>
-        </div>
-        <p class="file-meta">Universal · <span data-version>v1.1.2</span> · <span data-size="universal">40.5 MB</span> · <a class="release-origin" href="#verify">Download safety</a></p>
-      </div>
-      <div class="tv-stage">
+      <div class="tv-screens">
         <div class="tv-set">
-          <img src="tv_home.jpg" width="1280" height="720" loading="lazy" alt="MeeTube TV Home with its glass sidebar open alongside rows of videos.">
+          <div role="tabpanel" id="tv-panel-home" aria-labelledby="tv-tab-home"><img src="screenshots/tv-home.webp" width="1280" height="720" loading="lazy" alt="MeeTube TV Home with rows of videos and a slim glass sidebar."></div>
+          <div role="tabpanel" id="tv-panel-player" aria-labelledby="tv-tab-player" hidden><img src="screenshots/tv-player.webp" width="1280" height="720" loading="lazy" alt="The TV player with the title at the top and one row of buttons at the bottom."></div>
+          <div role="tabpanel" id="tv-panel-shorts" aria-labelledby="tv-tab-shorts" hidden><img src="screenshots/tv-shorts.webp" width="1280" height="720" loading="lazy" alt="A Short playing full height with its colours glowing around it."></div>
+          <div role="tabpanel" id="tv-panel-search" aria-labelledby="tv-tab-search" hidden><img src="screenshots/tv-search.webp" width="1280" height="720" loading="lazy" alt="TV search results for space documentary, in rows."></div>
+          <div role="tabpanel" id="tv-panel-settings" aria-labelledby="tv-tab-settings" hidden><img src="screenshots/tv-settings.webp" width="1280" height="720" loading="lazy" alt="TV settings open on Theme, with a list of looks to pick from."></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="MeeTube TV screens">
+          <button type="button" role="tab" id="tv-tab-home" aria-controls="tv-panel-home" aria-selected="true">Home</button>
+          <button type="button" role="tab" id="tv-tab-player" aria-controls="tv-panel-player" aria-selected="false" tabindex=-1>Player</button>
+          <button type="button" role="tab" id="tv-tab-shorts" aria-controls="tv-panel-shorts" aria-selected="false" tabindex=-1>Shorts</button>
+          <button type="button" role="tab" id="tv-tab-search" aria-controls="tv-panel-search" aria-selected="false" tabindex=-1>Search</button>
+          <button type="button" role="tab" id="tv-tab-settings" aria-controls="tv-panel-settings" aria-selected="false" tabindex=-1>Themes</button>
+        </div>
+      </div>
+      <div class="tv-get">
+        <div class="tv-code">
+          <p>Open the free Downloader app on your TV and enter</p>
+          <strong>1355347</strong>
+          <p>It always gets the newest MeeTube TV.</p>
+        </div>
+        <div class="poster-actions">
+          <a class="button on-poster" data-apk="main" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTubeTV.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download TV APK</a>
+          <a class="button on-poster dark" href="tv-install.html">Installation guide</a>
         </div>
       </div>
     </section>
 
-    <section class="install" id="install" aria-labelledby="install-heading">
-      <h2 id="install-heading">Downloads</h2>
-      <p class="install-intro">Choose the universal APK for your device, then open the downloaded file. If prompted, allow installs from the app that opened it. On a TV, you can use a browser or Downloader.</p>
+    <section class="poster tv tune" id="meetune-tv" data-chapter="MeeTune TV" data-platform="tv" aria-labelledby="meetune-tv-heading">
+      <div class="poster-copy">
+        <h2 id="meetune-tv-heading">Your TV plays music too.</h2>
+        <p>MeeTune TV has lyrics that follow along, your playlists, and a Party where friends add songs from their phones.</p>
+      </div>
+      <div class="tv-screens">
+        <div class="tv-set"><img src="screenshots/tv-meetune.webp" width="974" height="548" loading="lazy" alt="MeeTune on a TV playing Yellow by Coldplay, with the lyrics under the controls."></div>
+      </div>
+      <div class="tv-get">
+        <div class="tv-code">
+          <p>Only want music? In Downloader, enter</p>
+          <strong>2411970</strong>
+          <p>Already have MeeTube TV? Press its logo and pick Get MeeTune.</p>
+        </div>
+        <div class="poster-actions">
+          <a class="button on-poster" data-apk="meetune" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTuneTV.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download MeeTune TV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="plain" id="new" data-chapter="What's new" aria-labelledby="new-heading">
+      <div class="section-head">
+        <h2 id="new-heading">What’s new</h2>
+        <div class="tabs" role="tablist" aria-label="App"><button type="button" role="tab" id="new-tab-phone" aria-controls="new-panel-phone" aria-selected="true">Phone</button><button type="button" role="tab" id="new-tab-tv" aria-controls="new-panel-tv" aria-selected="false" tabindex=-1>TV</button></div>
+      </div>
+      <div class="news" role="tabpanel" id="new-panel-phone" aria-labelledby="new-tab-phone" data-platform="phone">
+        <p class="news-title">MeeTube <span data-version hidden></span> <span data-codename hidden></span></p>
+        <p class="news-meta"><span data-tagline hidden></span> <span data-ago hidden></span></p>
+        <ul class="news-list" data-news></ul>
+        <p class="news-more"><span data-fixes hidden></span> <a data-notes href="https://github.com/yashoncode/meetube/releases/latest">Read the full release notes</a></p>
+      </div>
+      <div class="news" role="tabpanel" id="new-panel-tv" aria-labelledby="new-tab-tv" data-platform="tv" hidden>
+        <p class="news-title">MeeTube TV <span data-version hidden></span> <span data-codename hidden></span></p>
+        <p class="news-meta"><span data-tagline hidden></span> <span data-ago hidden></span></p>
+        <ul class="news-list" data-news></ul>
+        <p class="news-more"><span data-fixes hidden></span> <a data-notes href="https://github.com/yashoncode/meetube-tv/releases/latest">Read the full release notes</a></p>
+      </div>
+    </section>
+
+    <section class="plain" id="features" data-chapter="Every feature" aria-labelledby="features-heading">
+      <div class="section-head">
+        <h2 id="features-heading">Every feature</h2>
+        <div class="tabs" role="tablist" aria-label="Features"><button type="button" role="tab" id="features-tab-video" aria-controls="features-panel-video" aria-selected="true">Video</button><button type="button" role="tab" id="features-tab-music" aria-controls="features-panel-music" aria-selected="false" tabindex=-1>MeeTune</button></div>
+      </div>
+      <div role="tabpanel" id="features-panel-video" aria-labelledby="features-tab-video">
+        <ul class="feature-list" data-features="video">
+            <li><h3>No ads, no sponsors</h3><p>Ads are gone, and SponsorBlock skips sponsors, intros and "like and subscribe" reminders.</p></li>
+            <li><h3>Dislikes are back</h3><p>Return YouTube Dislike shows the real count, and DeArrow swaps clickbait titles and thumbnails.</p></li>
+            <li><h3>Background play</h3><p>Lock the screen or switch apps and it keeps playing, with picture-in-picture for videos and Shorts.</p></li>
+            <li><h3>Shorts done right</h3><p>A clean full-screen player with glass like, comment, save and share buttons you can hide and reorder, the nav bar right under the video, and an ambient glow in the short's own colours.</p></li>
+            <li><h3>Ask about any video</h3><p>Tap the sparkle next to Share and Gemini answers with your own key, citing times you can tap to jump to. Long videos get answered from the part you're watching.</p></li>
+            <li><h3>Captions that teach</h3><p>Dual captions show a second language under the first, frosted glass captions are a style of their own, and the transcript translates a word on tap, replays a line and lights up the spoken word.</p></li>
+            <li><h3>Timed comments</h3><p>Comments with timestamps pop up as the video reaches their moment, with a Timed filter next to Top and Newest. Edit your own comments from their ⋮ menu.</p></li>
+            <li><h3>Your YouTube Recap</h3><p>Every December a Recap pill beside your name on You opens a full screen story of your year, with a Share button on every card.</p></li>
+            <li><h3>Notifications</h3><p>Your YouTube inbox with All, Comments and Mentions, plus a history of the new uploads you missed.</p></li>
+            <li><h3>Widgets and shortcuts</h3><p>Glass home screen widgets for MeeTune, Quick actions and Now playing, and MeeTune, Shorts, Search and Subscriptions in the app icon's menu.</p></li>
+            <li><h3>Tablets too</h3><p>Comments and live chat open on the right with Up next under the video.</p></li>
+            <li><h3>Make it yours</h3><p>Theme, light or dark, app icon and its background, three nav bar styles with a lens you size and zoom, Glass, AMOLED or Mist sheets, launch animations, ambient glow speed, snow, sakura or stars drifting behind your feeds, rounder or sharper cards, your own emoji font, Home layout, tabs and player buttons you drag into order on a picture of the real player.</p></li>
+            <li><h3>Speaks your language</h3><p>English, Español, Polski, Português (Brasil), Română, Русский, Türkçe, Tiếng Việt, 简体中文, 繁體中文 and العربية. Help translate.</p></li>
+            <li><h3>Report from the app</h3><p>Send log (or a shake of the phone) opens a form that fills in the GitHub issue for you, with your phone details and the log file ready to attach or send anywhere.</p></li>
+            <li><h3>Your account</h3><p>Continue with Google signs you in for videos, MeeTune, comments and live chat in one go, or use it without an account. Cast to your TV.</p></li>
+        </ul>
+      </div>
+      <div role="tabpanel" id="features-panel-music" aria-labelledby="features-tab-music" hidden>
+        <ul class="feature-list" data-features="music">
+            <li><h3>AI Karaoke (beta)</h3><p>Removes the vocals from any song right on your phone, so you can sing along. Nothing is uploaded.</p></li>
+            <li><h3>MeeTuneMix</h3><p>Songs flow into each other like a DJ set. The ending song fades out where its music ends and the next one fades in, with no volume jumps or cut vocals.</p></li>
+            <li><h3>Your music</h3><p>YouTube Music's Home, Explore, Library and Search, with albums, artists, playlists, moods and your liked songs.</p></li>
+            <li><h3>A real music player</h3><p>Synced lyrics that light up word by word, looping canvas covers, three player styles (MeeTune, Glacier and Glastic Glacier), swipe the cover for the next or previous song, the song's music video a tap away, a Best part pill that jumps to the hook, comments, double tap the cover to skip, the song's format on a glass pill, and a radio that keeps the songs coming.</p></li>
+            <li><h3>Reels</h3><p>A swipe feed of songs picked for you in Explore. Like, save, flip the card for the lyrics, and it keeps playing when you leave the app.</p></li>
+            <li><h3>Open in MeeTune</h3><p>A music video gets a button that carries on the song in MeeTune from the same spot.</p></li>
+            <li><h3>Games while you listen</h3><p>Eight small games in the song menu, tinted with the cover's colour, with the synced lyric line still under the board.</p></li>
+            <li><h3>Learns your taste</h3><p>"Because you played" rows on Home built from your History, and plays reported to YouTube Music so its Home learns from them.</p></li>
+            <li><h3>Sound that surrounds you</h3><p>Spatial sound with a real head model (MIT KEMAR) and a Cinema level with deeper bass, Head tracking on Android 13+ through your phone's own spatial audio, Dolby, headphone correction, and crossfade between songs.</p></li>
+            <li><h3>Quality your way</h3><p>Pick the audio quality for Wi-Fi and for mobile data, and a speed for your songs (0.25x to 4x, in 0.01 steps) that a video's speed never changes. Slowed + reverb and Nightcore are in the song menu too.</p></li>
+            <li><h3>Android Auto</h3><p>MeeTune in your car with Home, Made for you, Recents and Library, voice search and lyrics. Tap Connect to car in the player menu to move the song you're playing to the car.</p></li>
+            <li><h3>Plays anywhere</h3><p>Downloads with lyrics play offline, cached songs play with no network at all, Phone music plays the songs already on your phone, and music.youtube.com links open right in MeeTune.</p></li>
+            <li><h3>Its own space</h3><p>A History, Downloads and an equalizer just for your songs, and a player kept apart from your videos.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="plain install" id="install" data-chapter="Download" aria-labelledby="install-heading">
+      <h2 id="install-heading">Get MeeTube</h2>
+      <p class="install-intro">Download the APK and open it. If Android asks, allow installs from the app that opened it. MeeTube tells you when there is a new version.</p>
       <div class="platform-grid">
         <article class="platform-download" data-platform="phone">
-          <h3>Phones &amp; tablets</h3>
-          <p class="file-meta">Universal · <span data-version>v3.5.8</span> · <span data-size="universal">47.7 MB</span> · <a class="release-origin" href="#verify">Download safety</a></p>
-          <a class="button" data-apk="universal" href="https://github.com/yashoncode/meetube/releases/download/v3.5.8/MeeTube_3.5.8_universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download phone APK</a>
-          <p class="build-label">Smaller phone APKs</p>
-          <ul class="smaller-builds">
-            <li><a data-apk="arm64-v8a" href="https://github.com/yashoncode/meetube/releases/download/v3.5.8/MeeTube_3.5.8_arm64-v8a.apk">Most phones (64-bit)</a><span data-size="arm64-v8a">35.5 MB</span></li>
-            <li><a data-apk="armeabi-v7a" href="https://github.com/yashoncode/meetube/releases/download/v3.5.8/MeeTube_3.5.8_armeabi-v7a.apk">Older phones (32-bit)</a><span data-size="armeabi-v7a">33.4 MB</span></li>
+          <div class="platform-top">
+            <div>
+              <h3>Phones and tablets</h3>
+              <p class="file-meta"><span data-version>Latest version</span> <span data-size="main"></span></p>
+              <a class="button" data-apk="main" href="https://github.com/yashoncode/meetube/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
+            </div>
+            <figure class="site-qr"><img src="site-qr.svg" width="112" height="112" loading="lazy" alt="QR code to this page"><figcaption>Open on your phone</figcaption></figure>
+          </div>
+          <p class="build-label">Smaller files</p>
+          <ul class="build-list">
+            <li><a data-apk="arm64-v8a" href="https://github.com/yashoncode/meetube/releases/latest">Most phones (64-bit)</a><span data-size="arm64-v8a"></span></li>
+            <li><a data-apk="armeabi-v7a" href="https://github.com/yashoncode/meetube/releases/latest">Older phones (32-bit)</a><span data-size="armeabi-v7a"></span></li>
           </ul>
-          <a class="release-notes" data-notes href="https://github.com/yashoncode/meetube/releases/tag/v3.5.8">Phone release notes</a>
-          <details class="checksums">
-            <summary>SHA-256 checksums</summary>
-            <dl>
-              <div>
-                <dt><code data-filename="universal">MeeTube_3.5.8_universal.apk</code></dt>
-                <dd><code data-sha256="universal">29ef19bfbb67998304ab6b4299b29c75fdd43f9cbd284c25eec1332f8eb4f9dc</code></dd>
-              </div>
-              <div>
-                <dt><code data-filename="arm64-v8a">MeeTube_3.5.8_arm64-v8a.apk</code></dt>
-                <dd><code data-sha256="arm64-v8a">a98fc27ba044bbfd5adf8d4a5eb5e3009533e02eea1fec09c0aaf629a74c2f69</code></dd>
-              </div>
-              <div>
-                <dt><code data-filename="armeabi-v7a">MeeTube_3.5.8_armeabi-v7a.apk</code></dt>
-                <dd><code data-sha256="armeabi-v7a">54234485ab430ae1220e829132451ce346ccb6483ada4e77cc19d6a7d615e7af</code></dd>
-              </div>
-            </dl>
-          </details>
+          <details class="checksums" hidden><summary>SHA-256 checksums</summary><dl data-checksums></dl></details>
         </article>
         <article class="platform-download" data-platform="tv">
-          <h3>TVs &amp; streaming boxes</h3>
-          <p class="file-meta">Universal · <span data-version>v1.1.2</span> · <span data-size="universal">40.5 MB</span> · <a class="release-origin" href="#verify">Download safety</a></p>
-          <div class="tv-install-actions">
-            <a class="button" data-apk="universal" href="https://github.com/yashoncode/meetube-tv/releases/download/tv-v1.1.2/MeeTubeTV_1.1.2_universal.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download TV APK</a>
-            <a class="text-link" href="tv-install.html">TV installation guide</a>
-          </div>
-          <p class="build-label">Smaller TV APKs</p>
-          <ul class="smaller-builds">
-            <li><a data-apk="armeabi-v7a" href="https://github.com/yashoncode/meetube-tv/releases/download/tv-v1.1.2/MeeTubeTV_1.1.2_armeabi-v7a.apk">Most TVs (32-bit)</a><span data-size="armeabi-v7a">28.0 MB</span></li>
-            <li><a data-apk="arm64-v8a" href="https://github.com/yashoncode/meetube-tv/releases/download/tv-v1.1.2/MeeTubeTV_1.1.2_arm64-v8a.apk">Newer TV boxes (64-bit)</a><span data-size="arm64-v8a">29.8 MB</span></li>
+          <h3>TVs and streaming boxes</h3>
+          <p class="file-meta"><span data-version>Latest version</span> <span data-size="main"></span></p>
+          <a class="button" data-apk="main" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTubeTV.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download TV APK</a>
+          <p class="build-label">Other builds</p>
+          <ul class="build-list">
+            <li><a data-apk="with_legacy" href="https://github.com/yashoncode/meetube-tv/releases/latest">With Legacy mode, the 1.x app inside too</a><span data-size="with_legacy"></span></li>
+            <li><a data-apk="meetune" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTuneTV.apk">MeeTune TV, music only (code 2411970)</a><span data-size="meetune"></span></li>
           </ul>
-          <a class="release-notes" data-notes href="https://github.com/yashoncode/meetube-tv/releases/tag/tv-v1.1.2">TV release notes</a>
-          <details class="checksums">
-            <summary>SHA-256 checksums</summary>
-            <dl>
-              <div>
-                <dt><code data-filename="universal">MeeTubeTV_1.1.2_universal.apk</code></dt>
-                <dd><code data-sha256="universal">bdfc110dcbb994189239a592c85140e4b7de878aa5512e0b73ea5b50c3a3e5a7</code></dd>
-              </div>
-              <div>
-                <dt><code data-filename="arm64-v8a">MeeTubeTV_1.1.2_arm64-v8a.apk</code></dt>
-                <dd><code data-sha256="arm64-v8a">5f1a18b1aded9de63a382bf7849b927b5a165ebd02481e3c82e6fbcbc2331e04</code></dd>
-              </div>
-              <div>
-                <dt><code data-filename="armeabi-v7a">MeeTubeTV_1.1.2_armeabi-v7a.apk</code></dt>
-                <dd><code data-sha256="armeabi-v7a">4811d6a99fb8dbbc7f0edc366bdbc4148c43331ab3b725bfc21bf246bc0dee8b</code></dd>
-              </div>
-            </dl>
-          </details>
+          <details class="checksums" hidden><summary>SHA-256 checksums</summary><dl data-checksums></dl></details>
         </article>
       </div>
-      <div class="build-info" id="verify" tabindex="-1">
-        <h3>Verify your download</h3>
-        <p>MeeTube’s GitHub release workflows sign these APKs. To verify the file you downloaded, compare its SHA-256 checksum with the one for your build.</p>
-        <p>If Android shows a warning, review the details in <a href="https://support.google.com/googleplay/answer/2812853">Google Play Protect</a> before installing.</p>
-        <div class="build-links">
-          <a href="https://github.com/yashoncode/meetube/actions/workflows/release.yml">Phone build records</a>
-          <a href="https://github.com/yashoncode/meetube-tv/actions/workflows/release-tv.yml">TV build records</a>
-        </div>
-      </div>
+      <p class="build-info">Every APK is built and signed in public by GitHub Actions. See the <a href="https://github.com/yashoncode/meetube/actions/workflows/release.yml">phone builds</a> and <a href="https://github.com/yashoncode/meetube-tv/actions/workflows/release-tv.yml">TV builds</a>. If Android shows a warning, read about <a href="https://support.google.com/googleplay/answer/2812853">Google Play Protect</a> before installing.</p>
     </section>
+
+    <div class="poster-pair closing">
+      <section class="poster community" aria-labelledby="community-heading">
+        <div class="poster-copy">
+          <h2 id="community-heading">Come say hi.</h2>
+          <p>Help, ideas and new releases first.</p>
+          <a class="button on-poster dark" href="https://t.me/meetubecommunity">Join us on Telegram</a>
+        </div>
+      </section>
+      <section class="poster coffee" aria-labelledby="coffee-heading">
+        <div class="poster-copy">
+          <h2 id="coffee-heading">Skipped the ads? Buy me a coffee.</h2>
+          <p>No ads means no ad money. Your coffee keeps MeeTube going.</p>
+          <a class="button on-poster dark" href="support.html">Support MeeTube</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -221,7 +310,7 @@
       <div class="maker-credit">
         <a class="brand" href="#top" aria-label="MeeTube home"><img src="meetube-heart.png" width="26" height="24" alt="">MeeTube</a>
         <p>Built with joy by <a href="https://github.com/yashoncode">Yashwanth</a>.</p>
-        <p>If you enjoy MeeTube, you can <a href="https://github.com/yashoncode/meetube">star it on GitHub</a> or <a href="support.html">leave a tip</a>.</p>
+        <p>Not affiliated with YouTube or Google.</p>
       </div>
       <nav id="project-stars" aria-labelledby="stars-heading" tabindex="-1">
         <h2 id="stars-heading"><span data-stars-heading>GitHub projects</span> <span data-stars="total" hidden></span></h2>
@@ -232,5 +321,16 @@
       </nav>
     </div>
   </footer>
+
+  <div class="player-bar" role="group" aria-label="Page player" hidden>
+    <button class="play-page" type="button" aria-label="Play the page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5Z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <div class="track">
+      <p class="track-text" aria-hidden="true"><span data-now>MeeTube</span><span data-time>0:00 / 4:00</span></p>
+      <div class="track-line"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Position on the page"></div>
+    </div>
+    <a class="button" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></a>
+  </div>
 </body>
 </html>

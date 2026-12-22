@@ -1,7 +1,8 @@
 (() => {
   if (!window.fetch || !window.AbortController) return;
 
-  const interval = 5 * 60 * 1000;
+  // GitHub allows 60 calls an hour per address, and releases.js needs some of them.
+  const interval = 30 * 60 * 1000;
   const counters = document.querySelectorAll('[data-stars]');
   const tallyLink = document.querySelector('.stars-link');
   const heading = document.querySelector('[data-stars-heading]');
@@ -25,14 +26,29 @@
     }
     heading.textContent = 'Combined GitHub stars';
     const fact = tallyLink.closest('.fact-stars');
-    if (fact) fact.hidden = false;
-    tallyLink.hidden = false;
+    if (fact) fact.classList.remove('pending');
+  }
+
+  let shown = 0;
+  function countUp(total) {
+    const from = shown || Math.round(total * .97);
+    shown = total;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { downloads.textContent = total.toLocaleString(); return; }
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, Math.max(0, now - start) / 900);
+      downloads.textContent = Math.round(from + (total - from) * (1 - (1 - t) ** 3)).toLocaleString();
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    // Frames stop in a background tab; the number must still be right.
+    setTimeout(() => { downloads.textContent = shown.toLocaleString(); }, 1000);
   }
 
   function displayDownloads({phone, tv, checkedAt}) {
-    downloads.textContent = (phone + tv).toLocaleString();
+    countUp(phone + tv);
     downloads.title = 'Last checked ' + new Date(checkedAt).toLocaleString();
-    downloads.parentElement.hidden = false;
+    downloads.parentElement.classList.remove('pending');
   }
 
   async function countStars(repo, get) {
@@ -63,15 +79,41 @@
     }
   }
 
+  async function text(url) {
+    const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error(url + ': ' + response.status);
+    return response.text();
+  }
+
+  // Shown when GitHub's hourly limit is used up and this browser has no saved numbers yet.
+  // ponytail: shields.io rounds from 1,000 stars up ("1.2k"), good enough for a backup.
+  async function backupStars() {
+    const [phone, tv] = await Promise.all(['meetube', 'meetube-tv'].map(async repo => {
+      const { value } = JSON.parse(await text('https://img.shields.io/github/stars/yashoncode/' + repo + '.json'));
+      return Math.round(parseFloat(value) * (/k$/i.test(value) ? 1000 : 1));
+    }));
+    return () => { if (validPair(phone, tv)) displayStars({ phone, tv, checkedAt: Date.now() }); };
+  }
+
+  // The README badge counts the phone APKs only, hence the plus.
+  async function backupDownloads() {
+    const count = />([\d.]+[KM]?)</i.exec(await text('https://raw.githubusercontent.com/yashoncode/meetube/badges/downloads.svg'))?.[1];
+    return () => {
+      if (!count) return;
+      downloads.textContent = count + '+';
+      downloads.parentElement.classList.remove('pending');
+    };
+  }
+
   // Each stat has its own last complete pair, in-flight requests and retry deadline.
-  function pollPair(key, countFor, display) {
+  function pollPair(key, countFor, display, backup) {
     let nextRefresh = 0;
     let snapshot = null;
     let timer;
     let pending = false;
 
     try {
-      const saved = JSON.parse(sessionStorage.getItem(key));
+      const saved = JSON.parse(localStorage.getItem(key));
       if (Number.isFinite(saved?.nextRefresh)) nextRefresh = saved.nextRefresh;
       const pair = saved?.snapshot;
       if (pair && validPair(pair.phone, pair.tv) && Number.isFinite(pair.checkedAt)) {
@@ -79,6 +121,11 @@
         display(snapshot);
       }
     } catch { /* Storage is optional on local files and private tabs. */ }
+
+    function fillIn() {
+      if (!snapshot) backup().then(show => { if (!snapshot) show(); }).catch(() => { /* The stat stays hidden. */ });
+    }
+    if (nextRefresh > Date.now()) fillIn();
 
     async function get(path) {
       const controller = new AbortController();
@@ -117,10 +164,10 @@
         if (validPair(phone, tv)) {
           snapshot = {phone, tv, checkedAt: Date.now()};
           display(snapshot);
-        }
+        } else fillIn();
       } finally {
         pending = false;
-        try { sessionStorage.setItem(key, JSON.stringify({nextRefresh, snapshot})); } catch { /* Memory is sufficient. */ }
+        try { localStorage.setItem(key, JSON.stringify({nextRefresh, snapshot})); } catch { /* Memory is sufficient. */ }
         schedule();
       }
     }
@@ -129,6 +176,6 @@
     schedule();
   }
 
-  if (counters.length) pollPair('meetube.github-stars.pair.v2', countStars, displayStars);
-  if (downloads) pollPair('meetube.apk-downloads.pair.v1', countDownloads, displayDownloads);
+  if (counters.length) pollPair('meetube.github-stars.pair.v2', countStars, displayStars, backupStars);
+  if (downloads) pollPair('meetube.apk-downloads.pair.v1', countDownloads, displayDownloads, backupDownloads);
 })();
