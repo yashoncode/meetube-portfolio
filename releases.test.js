@@ -1,6 +1,6 @@
 // node releases.test.js   (checks the parsers against what is on GitHub right now)
 const assert = require('assert');
-const { projects, readRelease, readChangelog, readBadge, readFeatures, ago } = require('./releases.js');
+const { projects, readRelease, readChangelog, readFeatures, ago } = require('./releases.js');
 const get = async url => { const r = await fetch(url); assert(r.ok, url + ' ' + r.status); return r; };
 
 (async () => {
@@ -17,10 +17,6 @@ const get = async url => { const r = await fetch(url); assert(r.ok, url + ' ' + 
     assert(!readRelease({ ...raw, assets: raw.assets.map(a => ({ ...a, browser_download_url: 'https://evil.example/' + a.name })) }, project).assets.main);
   }
   for (const [platform, project] of Object.entries(projects)) {
-    if (project.noChangelog) {
-      assert(readBadge(await (await get('https://img.shields.io/github/v/release/yashoncode/' + project.repo + '.json')).text(), project)?.version, platform + ' badge was not read');
-      continue;
-    }
     const log = readChangelog(await (await get('https://raw.githubusercontent.com/yashoncode/' + project.repo + '/main/CHANGELOG.md')).text(), project);
     assert(log?.date && log.news.length && log.tagline, platform + ' changelog was not read');
     console.log(platform, 'changelog', log.version, log.codename, '|', log.tagline, '|', ago(log.date), '| news', log.news.length, '| fixes', log.fixes);

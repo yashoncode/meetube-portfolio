@@ -10,7 +10,7 @@ const MeeTubeReleases = (() => {
       repo: 'meetube-tv', app: 'MeeTubeTV', tag: /^tv-v(\d+\.\d+\.\d+)$/, main: ['standard', 'universal']
     },
     desktop: {
-      repo: 'meetube-desktop', app: 'MeeTube', tag: /^v(\d+\.\d+\.\d+)$/, main: ['windows'], noChangelog: true,
+      repo: 'meetube-desktop', app: 'MeeTube', tag: /^v(\d+\.\d+\.\d+)$/, main: ['windows'],
       files: {
         windows: /-windows-x64-setup\.exe$/, portable: /-windows-x64\.zip$/, linux: /-linux-x86_64\.tar\.gz$/,
         mac: /-macos[\d.]*-arm64\.dmg$/, 'mac-intel': /-macos[\d.]*-(?:x86_64|x64|intel)\.dmg$/
@@ -97,12 +97,6 @@ const MeeTubeReleases = (() => {
     return { version, codename: plain(codename), date, notes: 'https://github.com/yashoncode/' + project.repo + '/releases/latest', assets: {}, ...readNotes(body) };
   }
 
-  // MeeTube Desktop keeps no changelog, so its backup is only the version number.
-  function readBadge(json, project) {
-    const version = project.tag.exec(JSON.parse(json).value)?.[1];
-    return version ? { version, codename: '', date: null, notes: 'https://github.com/yashoncode/' + project.repo + '/releases/latest', assets: {}, news: [], fixes: 0, tagline: '' } : null;
-  }
-
   // FEATURES.md: the MeeTune bullets, then the "| **Title** | text |" table.
   function readFeatures(markdown) {
     const music = sections(markdown).find(s => s.name.startsWith('MeeTune'))?.items.filter(f => f.title && f.text) || [];
@@ -120,13 +114,13 @@ const MeeTubeReleases = (() => {
     return format.format(Math.round(minutes / 1440), 'day');
   }
 
-  return { projects, readRelease, readChangelog, readBadge, readFeatures, ago };
+  return { projects, readRelease, readChangelog, readFeatures, ago };
 })();
 
 if (typeof module !== 'undefined') module.exports = MeeTubeReleases;
 
 if (typeof document !== 'undefined') (() => {
-  const { projects, readRelease, readChangelog, readBadge, readFeatures, ago } = MeeTubeReleases;
+  const { projects, readRelease, readChangelog, readFeatures, ago } = MeeTubeReleases;
   const fresh = 10 * 60 * 1000;
 
   async function get(url) {
@@ -209,9 +203,7 @@ if (typeof document !== 'undefined') (() => {
       try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), release })); } catch { /* Memory is enough. */ }
     } catch {
       try {
-        const release = project.noChangelog
-          ? readBadge(await get('https://img.shields.io/github/v/release/yashoncode/' + project.repo + '.json'), project)
-          : readChangelog(await get('https://raw.githubusercontent.com/yashoncode/' + project.repo + '/main/CHANGELOG.md'), project);
+        const release = readChangelog(await get('https://raw.githubusercontent.com/yashoncode/' + project.repo + '/main/CHANGELOG.md'), project);
         if (release && release.version !== saved?.release?.version) show(platform, release);
       } catch { /* The "latest" links in the HTML still work. */ }
     }
