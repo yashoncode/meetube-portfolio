@@ -2,6 +2,7 @@
   if (!window.fetch || !window.AbortController) return;
 
   // GitHub allows 60 calls an hour per address, and releases.js needs some of them.
+  const repos = { phone: 'meetube', tv: 'meetube-tv', desktop: 'meetube-desktop' };
   const interval = 30 * 60 * 1000;
   const counters = document.querySelectorAll('[data-stars]');
   const tallyLink = document.querySelector('.stars-link');
@@ -12,12 +13,22 @@
     return Number.isSafeInteger(count) && count >= 0;
   }
 
-  function validPair(phone, tv) {
-    return validCount(phone) && validCount(tv) && validCount(phone + tv);
+  function validCounts(counts) {
+    return Object.keys(repos).every(key => validCount(counts?.[key]));
+  }
+
+  function sum(counts) {
+    return Object.keys(repos).reduce((total, key) => total + counts[key], 0);
+  }
+
+  // One number per project, or null for a project that could not be read.
+  async function forEachRepo(count) {
+    const values = await Promise.all(Object.values(repos).map(count));
+    return Object.fromEntries(Object.keys(repos).map((key, i) => [key, values[i]]));
   }
 
   function displayStars(snapshot) {
-    const counts = { phone: snapshot.phone, tv: snapshot.tv, total: snapshot.phone + snapshot.tv };
+    const counts = { ...snapshot, total: sum(snapshot) };
     for (const counter of counters) {
       const value = counts[counter.dataset.stars];
       counter.textContent = value.toLocaleString();
@@ -45,9 +56,9 @@
     setTimeout(() => { downloads.textContent = shown.toLocaleString(); }, 1000);
   }
 
-  function displayDownloads({phone, tv, checkedAt}) {
-    countUp(phone + tv);
-    downloads.title = 'Last checked ' + new Date(checkedAt).toLocaleString();
+  function displayDownloads(snapshot) {
+    countUp(sum(snapshot));
+    downloads.title = 'Last checked ' + new Date(snapshot.checkedAt).toLocaleString();
     downloads.parentElement.classList.remove('pending');
   }
 
@@ -67,8 +78,8 @@
         if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
         for (const asset of release.assets) {
           if (typeof asset.name !== 'string') throw new Error('Missing asset name');
-          if (!asset.name.toLowerCase().endsWith('.apk')) continue;
-          if (!validCount(asset.download_count)) throw new Error('Invalid APK download count');
+          if (!/\.(apk|exe|zip|dmg|tar\.gz)$/i.test(asset.name)) continue;
+          if (!validCount(asset.download_count)) throw new Error('Invalid download count');
           total += asset.download_count;
         }
       }
@@ -88,15 +99,16 @@
   // Shown when GitHub's hourly limit is used up and this browser has no saved numbers yet.
   // ponytail: shields.io rounds from 1,000 stars up ("1.2k"), good enough for a backup.
   async function backupStars() {
-    const [phone, tv] = await Promise.all(['meetube', 'meetube-tv'].map(async repo => {
+    const counts = await forEachRepo(async repo => {
       const { value } = JSON.parse(await text('https://img.shields.io/github/stars/yashoncode/' + repo + '.json'));
       return Math.round(parseFloat(value) * (/k$/i.test(value) ? 1000 : 1));
-    }));
-    return () => { if (validPair(phone, tv)) displayStars({ phone, tv, checkedAt: Date.now() }); };
+    });
+    return () => { if (validCounts(counts)) displayStars({ ...counts, checkedAt: Date.now() }); };
   }
 
   // Phone from the README badge (APKs only), TV from shields.io (its releases hold nothing but APKs).
   // Both are rounded, hence the plus.
+  // ponytail: leaves out Desktop, whose shields.io total counts checksum files too; add it when it reaches thousands.
   async function backupDownloads() {
     const [badge, tv] = await Promise.all([
       text('https://raw.githubusercontent.com/yashoncode/meetube/badges/downloads.svg'),
@@ -111,8 +123,8 @@
     };
   }
 
-  // Each stat has its own last complete pair, in-flight requests and retry deadline.
-  function pollPair(key, countFor, display, backup) {
+  // Each stat has its own last complete set of counts, in-flight requests and retry deadline.
+  function poll(key, countFor, display, backup) {
     let nextRefresh = 0;
     let snapshot = null;
     let timer;
@@ -121,9 +133,8 @@
     try {
       const saved = JSON.parse(localStorage.getItem(key));
       if (Number.isFinite(saved?.nextRefresh)) nextRefresh = saved.nextRefresh;
-      const pair = saved?.snapshot;
-      if (pair && validPair(pair.phone, pair.tv) && Number.isFinite(pair.checkedAt)) {
-        snapshot = pair;
+      if (validCounts(saved?.snapshot) && Number.isFinite(saved.snapshot.checkedAt)) {
+        snapshot = saved.snapshot;
         display(snapshot);
       }
     } catch { /* Storage is optional on local files and private tabs. */ }
@@ -164,11 +175,9 @@
       pending = true;
       nextRefresh = Date.now() + interval;
       try {
-        const [phone, tv] = await Promise.all(['meetube', 'meetube-tv'].map(repo =>
-          countFor(repo, get).catch(() => null)
-        ));
-        if (validPair(phone, tv)) {
-          snapshot = {phone, tv, checkedAt: Date.now()};
+        const counts = await forEachRepo(repo => countFor(repo, get).catch(() => null));
+        if (validCounts(counts)) {
+          snapshot = {...counts, checkedAt: Date.now()};
           display(snapshot);
         } else fillIn();
       } finally {
@@ -182,6 +191,6 @@
     schedule();
   }
 
-  if (counters.length) pollPair('meetube.github-stars.pair.v2', countStars, displayStars, backupStars);
-  if (downloads) pollPair('meetube.apk-downloads.pair.v1', countDownloads, displayDownloads, backupDownloads);
+  if (counters.length) poll('meetube.github-stars.v3', countStars, displayStars, backupStars);
+  if (downloads) poll('meetube.downloads.v2', countDownloads, displayDownloads, backupDownloads);
 })();

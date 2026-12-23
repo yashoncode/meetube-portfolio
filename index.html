@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="YouTube and music in one Android app, with no ads. Free for phones, tablets, Android TV, Google TV and Fire TV.">
+  <meta name="description" content="YouTube and music with no ads. Free for Android phones, tablets and TVs, with a beta for Windows, Linux and Mac.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MeeTube. Just press play.">
-  <meta property="og:description" content="YouTube and music in one Android app. No ads. For phones, tablets and TV.">
+  <meta property="og:description" content="YouTube and music with no ads. For your phone, your TV and your computer.">
   <meta property="og:url" content="https://meetubeapps.vercel.app/">
   <meta property="og:image" content="https://meetubeapps.vercel.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="613">
   <meta name="twitter:card" content="summary_large_image">
-  <title>MeeTube for Android</title>
+  <title>MeeTube for Android, TV and PC</title>
   <link rel="icon" type="image/png" href="meetube-heart.png">
   <link rel="preload" href="fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
   <script src="theme.js"></script>
@@ -57,10 +57,11 @@
     <section class="poster hero" data-chapter="MeeTube" data-platform="phone" aria-labelledby="headline">
       <div class="poster-copy">
         <h1 id="headline">Just press play.</h1>
-        <p>YouTube and music in one Android app. No&nbsp;ads.</p>
+        <p>YouTube and music in one app. No&nbsp;ads.</p>
         <div class="poster-actions">
           <a class="button on-poster" data-apk="main" href="https://github.com/yashoncode/meetube/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Android</a>
           <a class="button on-poster dark" href="#tv">Get it for TV</a>
+          <a class="button on-poster dark" href="#desktop">Get it for PC</a>
         </div>
       </div>
       <div class="hero-phones">
@@ -72,9 +73,9 @@
     <dl class="app-facts">
       <div data-platform="phone"><dt>Latest version</dt><dd><a href="#new"><span data-version>See what's new</span></a></dd></div>
       <div data-platform="phone"><dt>Updated</dt><dd data-ago>On GitHub</dd></div>
-      <div><dt>Requires</dt><dd>Android 7.0+</dd></div>
-      <div class="pending"><dt>APK downloads</dt><dd data-apk-downloads>0</dd></div>
-      <div class="pending fact-stars"><dt>GitHub stars</dt><dd><a class="stars-link" href="#project-stars"><span data-stars="total">0</span><span class="visually-hidden"> across MeeTube and MeeTube TV. View breakdown.</span></a></dd></div>
+      <div><dt>Runs on</dt><dd>Android, TV, PC</dd></div>
+      <div class="pending"><dt>Downloads</dt><dd data-apk-downloads>0</dd></div>
+      <div class="pending fact-stars"><dt>GitHub stars</dt><dd><a class="stars-link" href="#project-stars"><span data-stars="total">0</span><span class="visually-hidden"> across MeeTube, MeeTube TV and MeeTube Desktop. View breakdown.</span></a></dd></div>
     </dl>
 
     <section class="poster watch" id="watch" data-chapter="Watch" aria-labelledby="watch-heading">
@@ -190,10 +191,26 @@
       </div>
     </section>
 
+    <section class="poster desktop" id="desktop" data-chapter="Computer" data-platform="desktop" aria-labelledby="desktop-heading">
+      <div class="poster-copy">
+        <h2 id="desktop-heading">Now on your PC.</h2>
+        <p>MeeTube for Windows, Linux and Mac. Pick a video on your phone and it plays on the computer.</p>
+        <div class="poster-actions">
+          <a class="button on-poster" data-apk="windows" href="https://github.com/yashoncode/meetube-desktop/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
+          <a class="button on-poster dark" href="#get-desktop">Linux and Mac</a>
+        </div>
+        <p class="poster-note">Beta <span data-version hidden></span></p>
+      </div>
+      <div class="desktop-screens">
+        <img class="desktop-window" src="screenshots/desktop-watch.webp" width="869" height="555" loading="lazy" alt="MeeTube on a computer playing a video, with a search box on top and a slim sidebar.">
+        <img class="phone" src="screenshots/home.webp" width="632" height="1390" loading="lazy" alt="">
+      </div>
+    </section>
+
     <section class="plain" id="new" data-chapter="What's new" aria-labelledby="new-heading">
       <div class="section-head">
         <h2 id="new-heading">What’s new</h2>
-        <div class="tabs" role="tablist" aria-label="App"><button type="button" role="tab" id="new-tab-phone" aria-controls="new-panel-phone" aria-selected="true">Phone</button><button type="button" role="tab" id="new-tab-tv" aria-controls="new-panel-tv" aria-selected="false" tabindex=-1>TV</button></div>
+        <div class="tabs" role="tablist" aria-label="App"><button type="button" role="tab" id="new-tab-phone" aria-controls="new-panel-phone" aria-selected="true">Phone</button><button type="button" role="tab" id="new-tab-tv" aria-controls="new-panel-tv" aria-selected="false" tabindex=-1>TV</button><button type="button" role="tab" id="new-tab-desktop" aria-controls="new-panel-desktop" aria-selected="false" tabindex=-1>Computer</button></div>
       </div>
       <div class="news" role="tabpanel" id="new-panel-phone" aria-labelledby="new-tab-phone" data-platform="phone">
         <p class="news-title">MeeTube <span data-version hidden></span> <span data-codename hidden></span></p>
@@ -206,6 +223,12 @@
         <p class="news-meta"><span data-tagline hidden></span> <span data-ago hidden></span></p>
         <ul class="news-list" data-news></ul>
         <p class="news-more"><span data-fixes hidden></span> <a data-notes href="https://github.com/yashoncode/meetube-tv/releases/latest">Read the full release notes</a></p>
+      </div>
+      <div class="news" role="tabpanel" id="new-panel-desktop" aria-labelledby="new-tab-desktop" data-platform="desktop" hidden>
+        <p class="news-title">MeeTube Desktop <span data-version hidden></span> <span data-codename hidden></span></p>
+        <p class="news-meta"><span data-tagline hidden></span> <span data-ago hidden></span></p>
+        <ul class="news-list" data-news></ul>
+        <p class="news-more"><span data-fixes hidden></span> <a data-notes href="https://github.com/yashoncode/meetube-desktop/releases/latest">Read the full release notes</a></p>
       </div>
     </section>
 
@@ -254,7 +277,7 @@
 
     <section class="plain install" id="install" data-chapter="Download" aria-labelledby="install-heading">
       <h2 id="install-heading">Get MeeTube</h2>
-      <p class="install-intro">Download the APK and open it. If Android asks, allow installs from the app that opened it. MeeTube tells you when there is a new version.</p>
+      <p class="install-intro">On Android, download the APK and open it. If it asks, allow installs from the app that opened it. MeeTube tells you when there is a new version.</p>
       <div class="platform-grid">
         <article class="platform-download" data-platform="phone">
           <div class="platform-top">
@@ -265,7 +288,7 @@
             </div>
             <figure class="site-qr"><img src="site-qr.svg" width="112" height="112" loading="lazy" alt="QR code to this page"><figcaption>Open on your phone</figcaption></figure>
           </div>
-          <p class="build-label">Smaller files</p>
+          <p class="build-label">Smaller files, for Android 7.0 and up</p>
           <ul class="build-list">
             <li><a data-apk="arm64-v8a" href="https://github.com/yashoncode/meetube/releases/latest">Most phones (64-bit)</a><span data-size="arm64-v8a"></span></li>
             <li><a data-apk="armeabi-v7a" href="https://github.com/yashoncode/meetube/releases/latest">Older phones (32-bit)</a><span data-size="armeabi-v7a"></span></li>
@@ -282,6 +305,24 @@
             <li><a data-apk="meetune" href="https://github.com/yashoncode/meetube-tv/releases/latest/download/MeeTuneTV.apk">MeeTune TV, music only (code 2411970)</a><span data-size="meetune"></span></li>
           </ul>
           <details class="checksums" hidden><summary>SHA-256 checksums</summary><dl data-checksums></dl></details>
+        </article>
+        <article class="platform-download wide" id="get-desktop" data-platform="desktop">
+          <div>
+            <h3>Computers (beta)</h3>
+            <p class="file-meta"><span data-version>Latest version</span> <span data-size="windows"></span></p>
+            <a class="button" data-apk="windows" href="https://github.com/yashoncode/meetube-desktop/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows</a>
+            <p class="beta-note">Signing in only works on Windows for now. Your computer may warn you the first time you open it. <a href="https://github.com/yashoncode/meetube-desktop#readme">How to install on each system</a></p>
+          </div>
+          <div>
+            <p class="build-label">Other builds</p>
+            <ul class="build-list">
+              <li><a data-apk="mac" href="https://github.com/yashoncode/meetube-desktop/releases/latest">Mac with Apple silicon</a><span data-size="mac"></span></li>
+              <li hidden><a data-apk="mac-intel" href="https://github.com/yashoncode/meetube-desktop/releases/latest">Mac with Intel</a><span data-size="mac-intel"></span></li>
+              <li><a data-apk="linux" href="https://github.com/yashoncode/meetube-desktop/releases/latest">Linux (64-bit)</a><span data-size="linux"></span></li>
+              <li><a data-apk="portable" href="https://github.com/yashoncode/meetube-desktop/releases/latest">Windows without installing (zip)</a><span data-size="portable"></span></li>
+            </ul>
+            <details class="checksums" hidden><summary>SHA-256 checksums</summary><dl data-checksums></dl></details>
+          </div>
         </article>
       </div>
       <p class="build-info">Every APK is built and signed in public by GitHub Actions. See the <a href="https://github.com/yashoncode/meetube/actions/workflows/release.yml">phone builds</a> and <a href="https://github.com/yashoncode/meetube-tv/actions/workflows/release-tv.yml">TV builds</a>. If Android shows a warning, read about <a href="https://support.google.com/googleplay/answer/2812853">Google Play Protect</a> before installing.</p>
@@ -317,6 +358,7 @@
         <ul class="star-sources">
           <li><a href="https://github.com/yashoncode/meetube">MeeTube (includes MeeTune) <span data-stars="phone" hidden></span></a></li>
           <li><a href="https://github.com/yashoncode/meetube-tv">MeeTube TV <span data-stars="tv" hidden></span></a></li>
+          <li><a href="https://github.com/yashoncode/meetube-desktop">MeeTube Desktop <span data-stars="desktop" hidden></span></a></li>
         </ul>
       </nav>
     </div>

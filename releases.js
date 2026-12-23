@@ -8,6 +8,13 @@ const MeeTubeReleases = (() => {
     },
     tv: {
       repo: 'meetube-tv', app: 'MeeTubeTV', tag: /^tv-v(\d+\.\d+\.\d+)$/, main: ['standard', 'universal']
+    },
+    desktop: {
+      repo: 'meetube-desktop', app: 'MeeTube', tag: /^v(\d+\.\d+\.\d+)$/, main: ['windows'], noChangelog: true,
+      files: {
+        windows: /-windows-x64-setup\.exe$/, portable: /-windows-x64\.zip$/, linux: /-linux-x86_64\.tar\.gz$/,
+        mac: /-macos[\d.]*-arm64\.dmg$/, 'mac-intel': /-macos[\d.]*-(?:x86_64|x64|intel)\.dmg$/
+      }
     }
   };
 
@@ -49,6 +56,16 @@ const MeeTubeReleases = (() => {
     return { news: lead ? lead.items : [], fixes: lead?.name === 'Fixed' ? 0 : count('Fixed'), tagline: tagline ? plain(tagline[1]) : '' };
   }
 
+  function androidBuild(name, version, project) {
+    if (!name.endsWith('.apk')) return '';
+    if (/^MeeTuneTV_[\d.]+\.apk$/.test(name)) return 'meetune';
+    return name.startsWith(project.app + '_' + version + '_') ? name.slice(project.app.length + version.length + 2, -4) : '';
+  }
+
+  function desktopBuild(name, version, project) {
+    return name.startsWith(project.app + '-' + version + '-') && Object.keys(project.files).find(build => project.files[build].test(name));
+  }
+
   function readRelease(release, project) {
     const version = project.tag.exec(release?.tag_name)?.[1];
     if (!version || release.draft || release.prerelease || !Array.isArray(release.assets)) return null;
@@ -59,9 +76,8 @@ const MeeTubeReleases = (() => {
     for (const asset of release.assets) {
       const name = String(asset?.name);
       // Builds come and go between releases, so each one stands on its own.
-      const own = name.startsWith(project.app + '_' + version + '_') && name.slice(project.app.length + version.length + 2, -4);
-      const build = own || (/^MeeTuneTV_[\d.]+\.apk$/.test(name) && 'meetune');
-      if (!build || !name.endsWith('.apk') || asset.browser_download_url !== folder + name || !(asset.size > 0)) continue;
+      const build = project.files ? desktopBuild(name, version, project) : androidBuild(name, version, project);
+      if (!build || asset.browser_download_url !== folder + name || !(asset.size > 0)) continue;
       const hash = /^sha256:([0-9a-f]{64})$/i.exec(asset.digest)?.[1] || '';
       assets[build] = { name, url: folder + name, hash, size: (asset.size / 1e6).toFixed(1) + ' MB' };
     }
@@ -81,6 +97,12 @@ const MeeTubeReleases = (() => {
     return { version, codename: plain(codename), date, notes: 'https://github.com/yashoncode/' + project.repo + '/releases/latest', assets: {}, ...readNotes(body) };
   }
 
+  // MeeTube Desktop keeps no changelog, so its backup is only the version number.
+  function readBadge(json, project) {
+    const version = project.tag.exec(JSON.parse(json).value)?.[1];
+    return version ? { version, codename: '', date: null, notes: 'https://github.com/yashoncode/' + project.repo + '/releases/latest', assets: {}, news: [], fixes: 0, tagline: '' } : null;
+  }
+
   // FEATURES.md: the MeeTune bullets, then the "| **Title** | text |" table.
   function readFeatures(markdown) {
     const music = sections(markdown).find(s => s.name.startsWith('MeeTune'))?.items.filter(f => f.title && f.text) || [];
@@ -98,13 +120,13 @@ const MeeTubeReleases = (() => {
     return format.format(Math.round(minutes / 1440), 'day');
   }
 
-  return { projects, readRelease, readChangelog, readFeatures, ago };
+  return { projects, readRelease, readChangelog, readBadge, readFeatures, ago };
 })();
 
 if (typeof module !== 'undefined') module.exports = MeeTubeReleases;
 
 if (typeof document !== 'undefined') (() => {
-  const { projects, readRelease, readChangelog, readFeatures, ago } = MeeTubeReleases;
+  const { projects, readRelease, readChangelog, readBadge, readFeatures, ago } = MeeTubeReleases;
   const fresh = 10 * 60 * 1000;
 
   async function get(url) {
@@ -145,7 +167,7 @@ if (typeof document !== 'undefined') (() => {
         if (asset) link.href = asset.url;
         // A build this release does not have leaves the list.
         const row = link.closest('.build-list li');
-        if (row) row.hidden = !asset && Object.keys(release.assets).length > 0;
+        if (row && Object.keys(release.assets).length) row.hidden = !asset;
       }
       for (const link of area.querySelectorAll('[data-notes]')) link.href = release.notes;
       for (const el of area.querySelectorAll('[data-size]')) el.textContent = release.assets[el.dataset.size]?.size || '';
@@ -187,7 +209,9 @@ if (typeof document !== 'undefined') (() => {
       try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), release })); } catch { /* Memory is enough. */ }
     } catch {
       try {
-        const release = readChangelog(await get('https://raw.githubusercontent.com/yashoncode/' + project.repo + '/main/CHANGELOG.md'), project);
+        const release = project.noChangelog
+          ? readBadge(await get('https://img.shields.io/github/v/release/yashoncode/' + project.repo + '.json'), project)
+          : readChangelog(await get('https://raw.githubusercontent.com/yashoncode/' + project.repo + '/main/CHANGELOG.md'), project);
         if (release && release.version !== saved?.release?.version) show(platform, release);
       } catch { /* The "latest" links in the HTML still work. */ }
     }
@@ -207,5 +231,6 @@ if (typeof document !== 'undefined') (() => {
 
   refresh('phone');
   refresh('tv');
+  refresh('desktop');
   refreshFeatures();
 })();

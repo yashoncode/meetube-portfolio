@@ -187,12 +187,18 @@ button { cursor: pointer; }
 .tv-get .poster-actions { justify-content: center; }
 .tv-code strong { display: block; font-size: clamp(3.4rem, 11vw, 7rem); line-height: 1.1; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .tv-code p { font-size: 1.1rem; }
+.desktop { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 36rem; background: linear-gradient(110deg, #06252b 25%, #13737a); }
+.desktop .poster-copy { align-self: center; padding-right: 1rem; }
+.poster-copy .poster-note { font-size: 1rem; opacity: .85; }
+.desktop-screens { position: relative; align-self: end; padding-left: 4.5rem; }
+.desktop-window { width: 100%; height: 30rem; object-fit: cover; object-position: 0 0; border-radius: 1.25rem 0 0; box-shadow: 0 0 0 2px rgb(255 255 255 / 15%), 0 2rem 3.5rem -1rem rgb(0 0 0 / 55%); }
+.desktop .phone { position: absolute; left: 0; top: 10rem; width: 11.5rem; border-radius: 1.4rem; rotate: -5deg; }
 
 .plain { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .plain + .plain { border-top: 1px solid var(--rule); }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .news { min-height: 24rem; margin-top: 1.75rem; }
-.news[hidden] { min-height: 0; }
+.news[hidden], #new-panel-desktop { min-height: 0; }
 .news-title { font-size: 1.5rem; font-weight: 650; letter-spacing: -.02em; }
 .news-title [data-codename] { color: var(--accent); }
 .news-meta { color: var(--muted); }
@@ -267,6 +273,9 @@ button { cursor: pointer; }
 .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.35rem; }
 .platform-download, .support-panel { border: 1px solid var(--rule); border-radius: 1.6rem; background: var(--raised); padding: clamp(1rem, 2.2vw, 1.65rem); min-width: 0; }
 .platform-download h3, .support-method h3 { font-size: 1.2rem; }
+.platform-download.wide { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; gap: 1.2rem 2.5rem; }
+.wide .build-label { margin-top: 0; }
+.beta-note { margin-top: .9rem; color: var(--muted); font-size: .94rem; }
 .build-label { margin-top: 1.3rem; color: var(--ink); font-weight: 600; }
 .build-list, .star-sources { padding: 0; list-style: none; }
 .build-list li { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; padding-block: .38rem; border-bottom: 1px solid var(--rule); }
@@ -339,6 +348,10 @@ button { cursor: pointer; }
   .listen-phones { height: 26rem; }
   .listen-phones .phone { width: 13.5rem; top: 1rem; right: auto; left: 6%; }
   .listen-phones .player-phone { top: 3.5rem; left: auto; right: 3%; }
+  .desktop { grid-template-columns: 1fr; }
+  .desktop .poster-copy { padding-bottom: 1.5rem; }
+  .desktop-window { height: 17rem; }
+  .desktop .phone { top: 5rem; left: 1.25rem; width: 8rem; border-radius: 1rem; }
   .poster-pair { grid-template-columns: 1fr; }
   .app-facts { grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
   .platform-grid, .support-layout, .tv-guide-intro, .guide-section { grid-template-columns: 1fr; }
@@ -354,6 +367,7 @@ button { cursor: pointer; }
   .nav-tools { grid-column: 2; grid-row: 1; }
   .nav-links { grid-column: 1 / -1; grid-row: 2; gap: 1.5rem; }
   .on-poster { flex: 1 0 auto; }
+  .hero .on-poster { padding-inline: 1.1rem; }
   .tv .tabs button { padding-inline: .8rem; font-size: .94rem; }
   .player-bar { gap: .6rem; }
   .player-bar .button { width: 48px; padding: 0; }
